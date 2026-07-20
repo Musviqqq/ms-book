@@ -1,0 +1,7 @@
+package az.musviq.bookservice.exception;
+
+public class InvalidBookDataException extends RuntimeException{
+    public InvalidBookDataException(String message){
+        super(message);
+    }
+}

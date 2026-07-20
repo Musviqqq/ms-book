@@ -1,0 +1,45 @@
+spring:
+  application:
+   name: book-service
+  datasource:
+    url: jdbc:postgresql://localhost:5433/books_db
+    username: mypostgres
+    password: 123456
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        show_sql: true
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+  data:
+    redis:
+      port: 6379
+      host: localhost
+
+  cache:
+    type: redis
+
+server:
+  port: 8082
+
+
+
+jwt:
+  secret-key: 6M1h1bYv1tVwA4lQv2v+z0W1P8gQ8Qe5v5Q9l6iYbYk=
+
+logging:
+  level:
+    root: info
+    az.musviq.bookservice: debug
+

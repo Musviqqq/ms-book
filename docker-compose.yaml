@@ -1,0 +1,53 @@
+version: '3.8'
+services:
+  postgres-books:
+    image: postgres:16
+    container_name: postgres-books
+    environment:
+      POSTGRES_DB: books_db
+      POSTGRES_USER: mypostgres
+      POSTGRES_PASSWORD: 123456
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-books-data:/var/lib/postgresql/data
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  redis:
+    image: redis:7
+    container_name: redis
+    ports:
+      - "6379:6379"
+
+  book-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: book-service
+    depends_on:
+      - postgres-books
+      - rabbitmq
+      - redis
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-books:5432/books_db
+      SPRING_DATASOURCE_USERNAME: mypostgres
+      SPRING_DATASOURCE_PASSWORD: 123456
+
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_PORT: 5672
+
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+
+      SERVER_PORT: 8082
+
+volumes:
+  postgres-books-data:
